@@ -6,7 +6,8 @@
 <title>Aura Calendar</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://account.aurastudioitalia.it/aura-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
 <style>
@@ -799,7 +800,7 @@ const NYRA_API='https://api.nyra.aurastudioitalia.it';
 
 /* ═══════════ AUTH ═══════════ */
 auth.onAuthStateChanged(async u=>{
-  if(!u){window.location.href='index.html';return;}
+  if(!u){AuraAuth.toLogin();return;}
   CU=u;
   const doc=await db.collection('users').doc(u.uid).get();
   if(doc.exists){CUD=doc.data();UC[u.uid]={uid:u.uid,...doc.data()};
@@ -814,7 +815,7 @@ auth.onAuthStateChanged(async u=>{
   renderView();
   startTL();
 });
-function signOut(){auth.signOut().then(()=>window.location.href='index.html');}
+function signOut(){AuraAuth.logout();}
 function toggleDrop(){document.getElementById('udrop').classList.toggle('open');}
 document.addEventListener('click',e=>{
   const us=document.querySelector('.user-sect');
